@@ -1,0 +1,36 @@
+import pandas as pd
+import numpy as np
+df=pd.read_csv('marketing2.csv')
+#print(df)
+df1=pd.DataFrame(df)
+#print(df1)
+df_sort = df1.sort_values(by='ID', ascending=True)
+print(df_sort)
+col = df_sort['Dt_Customer']
+#print(col)
+df3= pd.to_datetime(
+    df_sort['Dt_Customer'], 
+    format='%d-%m-%Y',
+    dayfirst=True
+)
+#print(df3)
+#print(df_sort.dtypes)
+#Null=df_sort['Income'].isnull()
+#print(Null)
+#df4=df_sort.fillna(0)
+#print(df4)
+num_columns=df_sort.select_dtypes(include='number').columns
+df5 = df_sort[num_columns].fillna(0)
+#print(df5)
+df6=df_sort.fillna({'Education': 'NA' , 'Marital_Status': 'NA'})
+#print(df6)
+df_index = df_sort.reset_index(drop=True)
+#print(df_index)
+df8= df.columns.str.lower()
+#print(df8)
+drop = df_sort.drop('Education', axis=1)
+print(drop)
+
+
+
+
